@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.24)
+project(Sounce VERSION 0.1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+include(FetchContent)
+FetchContent_Declare(JUCE
+  URL https://codeload.github.com/juce-framework/JUCE/tar.gz/refs/tags/9.0.7
+  URL_HASH SHA256=3c05d36036cd218d4102183e202175a73560b97b083ae3b31a39e02ea012d4d9)
+FetchContent_MakeAvailable(JUCE)
+juce_add_gui_app(Sounce PRODUCT_NAME "Sounce" COMPANY_NAME "Sounce" BUNDLE_ID "dev.sounce.studio" MICROPHONE_PERMISSION_ENABLED TRUE)
+target_compile_definitions(Sounce PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_PLUGINHOST_VST3=1 JUCE_USE_MP3AUDIOFORMAT=1 JUCE_MODAL_LOOPS_PERMITTED=1 JUCE_ASIO=0 NOMINMAX)
+target_link_libraries(Sounce PRIVATE juce::juce_audio_utils juce::juce_dsp)
+target_include_directories(Sounce PRIVATE Source)
+target_sources(Sounce PRIVATE Source/App/Main.cpp)
+enable_testing()
+add_test(NAME acceptance COMMAND Sounce --self-test)

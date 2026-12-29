@@ -1,0 +1,8 @@
+/build*/
+/out/
+.vs/
+*.user
+*.log
+*.sounce
+*.wav
+.DS_Store
