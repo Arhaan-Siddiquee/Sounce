@@ -18,7 +18,7 @@ Branch **main**. Windows preview **v0.1.0-preview.1**. The tag identifies the so
 | Library, presets, preferences and helpers | Implemented | Live preview, file navigation, tags, favorites, chains, search, gain comparison, silence detection, custom shortcuts and local settings. Manual verification pending. |
 | Windows installer | Complete and tested | Windows CI verified setup, installed binary hash, self-test, launch, uninstaller and portable launch. Unsigned build. |
 | ASIO, physical multichannel I/O | Not started | WASAPI via JUCE is the primary Windows backend. |
-| Unauthenticated public downloads | Blocked | Repository is private. Release access follows repository permissions. |
+| Public downloads | Verified | Downloaded the installer, portable ZIP, both source archives, benchmark and checksum file from [GitHub Releases](https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1) without authentication. All five SHA-256 hashes matched. |
 
 ## Tests and performance
 
