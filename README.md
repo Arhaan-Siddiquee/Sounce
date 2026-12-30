@@ -2,7 +2,7 @@
 
 A native Windows music workstation with a multitrack arrangement, physical-style controls and a choice of guided or detailed editing. This is the **0.1.0 development preview**. Keep independent backups. Do a short test recording before a session.
 
-[Sounce website](https://sounce-studio-win.rationalgrove8.chatgpt.site/) · [Windows installer](https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Portable.zip) · [Release](https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1)
+[Sounce website](https://sounce-studio.vercel.app/) · [Windows installer](https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Portable.zip) · [Release](https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1)
 
 [Controls](docs/CONTROLS.md) · [Instruments](docs/MIDI.md) · [Audio](docs/AUDIO.md) · [Verification and limits](docs/IMPLEMENTATION_STATUS.md)
 
