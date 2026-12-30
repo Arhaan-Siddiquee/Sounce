@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="Sounce is a native Windows music workstation for recording audio, sequencing ideas, shaping sound and mixing tracks.">
+  <meta name="theme-color" content="#76172d">
+  <meta name="description" content="Sounce is a native Windows music workstation for recording, sequencing, arranging, processing and mixing sound.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sounce — Make room for sound">
-  <meta property="og:description" content="A native Windows music workstation. Record, sequence, shape and mix.">
+  <meta property="og:title" content="Sounce — Sound in motion">
+  <meta property="og:description" content="A native Windows studio for recording, shaping and arranging sound.">
   <meta property="og:image" content="Sounce-0.png">
-  <title>Sounce — Make room for sound</title>
+  <title>Sounce — Sound in motion</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,18 +22,17 @@
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Sounce home">
-      <img src="mark.svg" width="30" height="30" alt="">
-      <span>SOUNCE</span>
-      <span class="brand-period">.</span>
+      <img src="mark.svg" width="28" height="28" alt="">
+      <span>SOUNCE</span><span class="brand-slash">/</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#workstation">Workstation</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#download">Download</a>
+      <a href="#arrangement">Studio</a>
+      <a href="#instruments">Instruments</a>
+      <a href="#processing">Processing</a>
     </nav>
     <div class="header-actions">
-      <a class="github-link" href="https://github.com/Arhaan-Siddiquee/Sounce" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      <a class="header-download" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1" target="_blank" rel="noopener noreferrer">Get Sounce <span aria-hidden="true">↗</span></a>
+      <a class="github-link" href="https://github.com/Arhaan-Siddiquee/Sounce" target="_blank" rel="noopener noreferrer">Source ↗</a>
+      <a class="header-download" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1">Get Sounce <span>↗</span></a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
@@ -41,166 +40,225 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-    <a href="#workstation">Workstation</a>
-    <a href="#workflow">Workflow</a>
+    <a href="#arrangement">Studio</a>
+    <a href="#instruments">Instruments</a>
+    <a href="#processing">Processing</a>
     <a href="#download">Download</a>
-    <a href="https://github.com/Arhaan-Siddiquee/Sounce" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://github.com/Arhaan-Siddiquee/Sounce" target="_blank" rel="noopener noreferrer">Source ↗</a>
   </nav>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-atmosphere" aria-hidden="true">
-        <div class="atmosphere-grid"></div>
-        <div class="atmosphere-glow"></div>
-        <div class="atmosphere-grain"></div>
-        <div class="ambient-ring ambient-ring-a"></div>
-        <div class="ambient-ring ambient-ring-b"></div>
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-art" id="hero-art" aria-hidden="true">
+        <canvas id="atlas-canvas"></canvas>
+        <div class="hero-art-grain"></div>
+        <div class="hero-coordinate coordinate-a">S / FIELD STUDY 001</div>
+        <div class="hero-coordinate coordinate-b">48.000 / 24 VOICES / INFINITE TAKES</div>
       </div>
 
-      <div class="hero-copy" data-parallax="0.16">
-        <p class="eyebrow"><span class="status-dot"></span> NATIVE WINDOWS WORKSTATION <span class="eyebrow-divider">/</span> PREVIEW 0.1.0</p>
-        <h1 id="hero-title">Sound leaves<br><em>a trace.</em></h1>
-        <p class="hero-description">A place to catch unfinished ideas, pull them apart, and turn the fragments into something entirely yours.</p>
+      <div class="hero-copy" data-parallax="0.15">
+        <p class="eyebrow hero-kicker"><span class="live-dot"></span> NATIVE WINDOWS MUSIC WORKSTATION <span class="kicker-divider">/</span> PREVIEW 0.1.0</p>
+        <h1 id="hero-title">Sound<br><em>in motion.</em></h1>
+        <p class="hero-description">Catch a fragment. Shape its edges. Build a whole world around a sound that didn't exist a moment ago.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Setup.exe">
-            <span>Download for Windows</span><span class="button-arrow" aria-hidden="true">↗</span>
+            <span>Download for Windows</span><span class="button-arrow">↗</span>
           </a>
-          <a class="text-link" href="#workstation">Explore the studio <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#arrangement">Explore the workstation <span>↘</span></a>
         </div>
-        <div class="hero-footnote"><span>WINDOWS 10 / 11 · x64</span><span class="footnote-separator"></span><span>NO ACCOUNT. NO CLOUD.</span></div>
       </div>
 
-      <div class="hero-visual" aria-label="Layered three-dimensional sound artwork">
-        
-        <div class="visual-stage" id="visual-stage">
-          <canvas id="sound-canvas" aria-label="Layered three-dimensional sound artwork with drifting bands and organic filaments." role="img"></canvas>
-          <div class="fallback-orb" aria-hidden="true"><div class="fallback-orb-core"></div></div>
-          <div class="visual-crosshair visual-crosshair-a" aria-hidden="true"></div>
-          <div class="visual-crosshair visual-crosshair-b" aria-hidden="true"></div>
-          
-          
-          
-          
+      <div class="hero-transport" data-parallax="-0.08" aria-label="Sounce transport-inspired feature panel">
+        <div class="transport-head">
+          <span class="transport-brand"><i></i> SOUNCE / SESSION 001</span>
+          <span class="transport-state">● READY</span>
         </div>
-        
+        <div class="transport-controls">
+          <span class="transport-button">■</span><span class="transport-button play">▶</span><span class="transport-button">●</span>
+          <span class="transport-time">01:24:08:16</span><span class="transport-tempo">120.00 <small>BPM</small></span>
+          <span class="transport-meter">4/4</span>
+        </div>
+        <div class="transport-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="transport-footer"><span>INPUT 01</span><span>MASTER OUT</span><span>48 kHz / STEREO</span></div>
       </div>
-      
-      <div class="hero-plaque" data-parallax="-0.11"><div class="plaque-emblem" aria-hidden="true"><span>S</span><i>✳</i></div><div class="plaque-main"><p class="plaque-overline">SOUNCE / FIELD NOTES FOR SOUND</p><p class="plaque-title">An instrument for the entire process.</p></div><div class="plaque-meta"><span>RECORD · COMPOSE · ARRANGE</span><span>WINDOWS 10 / 11 · x64</span></div></div><div class="hero-index" aria-hidden="true"><span>FIG. 01</span><span>THE SOUND ATLAS</span></div>
+
+      <div class="hero-index"><span>FIG. 01</span><span>ANATOMY OF A SESSION</span></div>
     </section>
 
-    <div class="signal-ribbon" aria-label="Sounce capabilities">
-      <div class="signal-ribbon-track">
-        <span>RECORD AUDIO</span><i>✳</i><span>BUILD PATTERNS</span><i>✳</i><span>ARRANGE TRACKS</span><i>✳</i><span>SHAPE THE MIX</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i>
-        <span>RECORD AUDIO</span><i>✳</i><span>BUILD PATTERNS</span><i>✳</i><span>ARRANGE TRACKS</span><i>✳</i><span>SHAPE THE MIX</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i>
+    <section class="signal-intro" aria-labelledby="signal-title">
+      <div class="signal-intro-art" data-parallax="0.08" aria-hidden="true">
+        <div class="signal-orbit orbit-one"></div><div class="signal-orbit orbit-two"></div>
+        <div class="signal-sun"></div>
       </div>
-    </div>
-
-    <section class="workstation section-shell" id="workstation" aria-labelledby="workstation-title">
-      <div class="section-heading" data-reveal>
-        <p class="eyebrow"><span class="section-number">01</span> INSIDE THE WORKSTATION</p>
-        <div class="heading-row">
-          <h2 id="workstation-title">Not another blank canvas.<br><em>A living collection of sound.</em></h2>
-          <p class="section-intro">Record into the timeline. Sketch with instruments. Bend the signal. Let the arrangement become the instrument.</p>
-        </div>
+      <div class="signal-intro-copy" data-parallax="-0.06">
+        <p class="eyebrow"><span class="section-index">01</span> FROM INPUT TO OUTPUT</p>
+        <h2 id="signal-title">A studio is<br>a living <em>signal.</em></h2>
+        <p>Recording, arrangement, instruments, effects and the final mix share the same space. Move between them without leaving the session behind.</p>
       </div>
+      <div class="signal-rail" aria-label="Sounce signal chain">
+        <div class="rail-line" aria-hidden="true"><span></span></div>
+        <div class="rail-node"><b>01</b><i class="rail-icon icon-record">●</i><span>INPUT</span></div>
+        <div class="rail-node"><b>02</b><i class="rail-icon icon-arrange">▤</i><span>ARRANGE</span></div>
+        <div class="rail-node"><b>03</b><i class="rail-icon icon-midi">⌁</i><span>INSTRUMENT</span></div>
+        <div class="rail-node"><b>04</b><i class="rail-icon icon-fx">◉</i><span>PROCESS</span></div>
+        <div class="rail-node"><b>05</b><i class="rail-icon icon-mix">▥</i><span>MIX</span></div>
+        <div class="rail-node"><b>06</b><i class="rail-icon icon-export">↗</i><span>RENDER</span></div>
+      </div>
+    </section>
 
-      <div class="feature-console" data-reveal>
-        <div class="feature-menu" role="tablist" aria-label="Explore Sounce features">
-          <button class="feature-tab is-active" id="tab-arrange" type="button" role="tab" aria-selected="true" aria-controls="feature-panel" data-feature="arrange">
-            <span class="tab-index">01</span><span class="tab-name">Arrange</span><span class="tab-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="feature-tab" id="tab-sequence" type="button" role="tab" aria-selected="false" aria-controls="feature-panel" data-feature="sequence" tabindex="-1">
-            <span class="tab-index">02</span><span class="tab-name">Sequence</span><span class="tab-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="feature-tab" id="tab-heat" type="button" role="tab" aria-selected="false" aria-controls="feature-panel" data-feature="heat" tabindex="-1">
-            <span class="tab-index">03</span><span class="tab-name">Shape</span><span class="tab-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="feature-tab" id="tab-flow" type="button" role="tab" aria-selected="false" aria-controls="feature-panel" data-feature="flow" tabindex="-1">
-            <span class="tab-index">04</span><span class="tab-name">Find your flow</span><span class="tab-arrow" aria-hidden="true">↗</span>
-          </button>
-          <div class="feature-menu-note">STUDIO INDEX / 01—04</div>
-        </div>
-
-        <div class="feature-panel" id="feature-panel" role="tabpanel" aria-labelledby="tab-arrange" tabindex="0">
-          <div class="feature-panel-copy">
-            <p class="eyebrow" id="feature-kicker">THE ARRANGEMENT</p>
-            <h3 id="feature-title">See the whole<br><em>picture.</em></h3>
-            <p id="feature-description">Build a track from clips, layers and movement. Trim, slip, fade, loop and reshape the arrangement without losing sight of the mix.</p>
-            <div class="feature-tags" id="feature-tags"><span>CLIP EDITING</span><span>MULTITRACK</span><span>ROUTING</span></div>
-            <div class="feature-counter"><span id="feature-current">01</span><span class="counter-line"></span><span>04</span></div>
+    <section class="workstation-section arrangement-section" id="arrangement" aria-labelledby="arrangement-title">
+      <div class="section-topline"><span>02 / THE ARRANGEMENT</span><span>SESSION VIEW · 001</span></div>
+      <div class="workstation-layout">
+        <div class="section-copy" data-reveal data-parallax="0.045">
+          <p class="eyebrow"><span class="section-index">A</span> THE TIMELINE</p>
+          <h2 id="arrangement-title">Every sound<br>has a <em>place.</em></h2>
+          <p>Audio and MIDI clips share a multitrack timeline. Trim, slip, fade, loop and move ideas between tracks while your mixer and routing stay within reach.</p>
+          <div class="feature-readout">
+            <div><b>48</b><span>TRACKS</span></div>
+            <div><b>06</b><span>INSERT FX / TRACK</span></div>
+            <div><b>∞</b><span>ARRANGEMENTS</span></div>
           </div>
-          <figure class="feature-image-wrap" data-tilt data-parallax="0.045">
-            <div class="image-topbar"><span><i></i> SOUNCE / STUDIO VIEW</span><span id="image-view-label">ARRANGEMENT + MIXER</span></div>
-            <div class="feature-image-frame">
-              <img id="feature-image" src="Sounce-0.png" width="1440" height="900" alt="Sounce multitrack arrangement with mixer and channel routing" decoding="async">
-              <div class="image-corner-mark" aria-hidden="true">↗</div>
-            </div>
-            <figcaption><span id="image-caption">A session in motion.</span><span>REAL APPLICATION / NOT A MOCKUP</span></figcaption>
-          </figure>
+        </div>
+        <figure class="software-window arrangement-window" data-parallax="-0.035" data-tilt>
+          <div class="window-titlebar">
+            <div class="window-lights"><i></i><i></i><i></i></div>
+            <span class="window-name">SOUNCE / ARRANGEMENT</span>
+            <span class="window-session">SESSION_001.snc</span>
+          </div>
+          <div class="window-toolbar">
+            <span>FILE</span><span>EDIT</span><span>VIEW</span><span>TRACK</span><span>CLIP</span><span>TOOLS</span>
+            <b>120.00 BPM</b><b>4/4</b><b>48 kHz</b>
+          </div>
+          <div class="window-image">
+            <img src="Sounce-0.png" width="1440" height="900" alt="Sounce arrangement and mixer view with multitrack clips and channel routing" fetchpriority="high">
+          </div>
+          <figcaption><span><i></i> LIVE SESSION / ARRANGEMENT + MIXER</span><span>FIG. 02 — 48 TRACKS</span></figcaption>
+        </figure>
+      </div>
+      <div class="arrangement-bottomline"><span>01 — 48 / TRACK INDEX</span><span>CLIPS · REGIONS · MARKERS · GROUPS</span><span>TIME IS A MATERIAL</span></div>
+    </section>
+
+    <section class="instrument-section" id="instruments" aria-labelledby="instruments-title">
+      <div class="instrument-glow" aria-hidden="true"></div>
+      <div class="instrument-header" data-reveal>
+        <p class="eyebrow"><span class="section-index">03</span> THE INSTRUMENT ROOM</p>
+        <h2 id="instruments-title">Patterns become<br><em>performances.</em></h2>
+        <p>Write a rhythm in the step editor. Shape notes in the piano roll. Let a synth, sampler or drum rack turn it into something with weight.</p>
+      </div>
+      <figure class="software-window sequence-window" data-parallax="0.055" data-tilt>
+        <div class="window-titlebar">
+          <div class="window-lights"><i></i><i></i><i></i></div>
+          <span class="window-name">SOUNCE / STEP EDITOR</span>
+          <span class="window-session">PATTERN_004.mid</span>
+        </div>
+        <div class="window-toolbar">
+          <span>PIANO ROLL</span><span class="toolbar-active">STEP EDITOR</span><span>CC LANES</span><span>VELOCITY</span>
+          <b>1/16</b><b>SWING 54%</b>
+        </div>
+        <div class="window-image">
+          <img src="Sounce-2.png" width="1440" height="900" alt="Sounce step sequencer showing a multichannel rhythm pattern" loading="lazy">
+        </div>
+        <figcaption><span><i></i> PATTERN / STEP SEQUENCER</span><span>FIG. 03 — MIDI</span></figcaption>
+      </figure>
+      <div class="instrument-modules" data-reveal>
+        <div class="instrument-module">
+          <span class="module-code">INST / 01</span>
+          <div class="module-glyph synth-glyph"><i></i><i></i><i></i><i></i></div>
+          <h3>Synth</h3><p>24-voice polyphony</p>
+        </div>
+        <div class="instrument-module">
+          <span class="module-code">INST / 02</span>
+          <div class="module-glyph sampler-glyph"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Sampler</h3><p>Sample-based instruments</p>
+        </div>
+        <div class="instrument-module">
+          <span class="module-code">INST / 03</span>
+          <div class="module-glyph drum-glyph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Drum rack</h3><p>Synthesized drum voices</p>
         </div>
       </div>
     </section>
 
-    <section class="capability-band" aria-label="More Sounce capabilities">
-      <div class="capability-head" data-reveal data-parallax="0.04"><p class="eyebrow"><span class="section-number">02</span> THE TOOLKIT</p><p>Designed to stay out of the way.<br><em>Built to go deep.</em></p></div>
-      <div class="capability-list" data-reveal data-parallax="-0.035">
-        <div class="capability-item"><span class="capability-icon">◉</span><div><h3>Capture</h3><p>Audio recording, count-in and punch controls.</p></div><span class="capability-index">A / 01</span></div>
-        <div class="capability-item"><span class="capability-icon">⌁</span><div><h3>Compose</h3><p>Piano roll, step editor, synth, sampler and drum rack.</p></div><span class="capability-index">B / 02</span></div>
-        <div class="capability-item"><span class="capability-icon">⟲</span><div><h3>Modulate</h3><p>Automation lanes for gain, pan, sends and sound controls.</p></div><span class="capability-index">C / 03</span></div>
-        <div class="capability-item"><span class="capability-icon">◌</span><div><h3>Mix & export</h3><p>Channel routing, internal effects, WAV and FLAC export.</p></div><span class="capability-index">D / 04</span></div>
+    <section class="processing-section" id="processing" aria-labelledby="processing-title">
+      <div class="processing-art" data-parallax="0.06" aria-hidden="true"></div>
+      <div class="processing-layout">
+        <div class="processing-copy" data-reveal data-parallax="0.05">
+          <p class="eyebrow"><span class="section-index">04</span> THE PROCESSING CHAIN</p>
+          <h2 id="processing-title">Give the signal<br><em>a new skin.</em></h2>
+          <p>Shape tone with the Heat panel, then move through a six-slot insert chain, sends and sidechain routing. Draw automation for gain, pan, synth cutoff and effects.</p>
+          <div class="processor-specs">
+            <span><b>10</b> DRIVE CIRCUITS</span>
+            <span><b>06</b> INSERT SLOTS</span>
+            <span><b>∞</b> AUTOMATION POINTS</span>
+          </div>
+        </div>
+        <figure class="software-window heat-window" data-parallax="-0.06" data-tilt>
+          <div class="window-titlebar">
+            <div class="window-lights"><i></i><i></i><i></i></div>
+            <span class="window-name">SOUNCE / HEAT</span>
+            <span class="window-session">BUS_02 / INSERT_01</span>
+          </div>
+          <div class="window-toolbar">
+            <span class="toolbar-active">DRIVE</span><span>COLOUR</span><span>OUTPUT</span><span>MIX</span>
+            <b>INSERT 01</b><b>STEREO</b>
+          </div>
+          <div class="window-image">
+            <img src="Sounce-6.png" width="1440" height="900" alt="Sounce Heat saturation and drive panel with tone and mix controls" loading="lazy">
+          </div>
+          <figcaption><span><i></i> HEAT / TONE SHAPING</span><span>FIG. 04 — FX CHAIN</span></figcaption>
+        </figure>
       </div>
+      <div class="processing-footer"><span>GAIN</span><span>→</span><span>DRIVE</span><span>→</span><span>FILTER</span><span>→</span><span>INSERTS</span><span>→</span><span>BUS</span></div>
     </section>
 
-    <section class="workflow section-shell" id="workflow" aria-labelledby="workflow-title">
-      <div class="workflow-visual" data-reveal data-parallax="0.035">
-        <div class="workflow-topline"><span>THE SIGNAL PATH</span><span>01 — 04</span></div>
-        <div class="signal-path" aria-label="A four-stage music workflow">
-          <div class="signal-path-line" aria-hidden="true"><span></span></div>
-          <button class="signal-node is-selected" type="button" data-step="capture" aria-pressed="true"><span class="node-number">01</span><span class="node-dot"></span><span class="node-label">CAPTURE</span></button>
-          <button class="signal-node" type="button" data-step="arrange" aria-pressed="false"><span class="node-number">02</span><span class="node-dot"></span><span class="node-label">ARRANGE</span></button>
-          <button class="signal-node" type="button" data-step="process" aria-pressed="false"><span class="node-number">03</span><span class="node-dot"></span><span class="node-label">PROCESS</span></button>
-          <button class="signal-node" type="button" data-step="export" aria-pressed="false"><span class="node-number">04</span><span class="node-dot"></span><span class="node-label">EXPORT</span></button>
-        </div>
-        <div class="workflow-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <div class="workflow-footline"><span>INPUT → OUTPUT</span><span>KEEP THE IDEA MOVING</span></div>
+    <section class="flow-section" id="flow" aria-labelledby="flow-title">
+      <div class="flow-copy" data-reveal data-parallax="0.05">
+        <p class="eyebrow"><span class="section-index">05</span> THE GUIDED START</p>
+        <h2 id="flow-title">Begin anywhere.<br><em>Go somewhere.</em></h2>
+        <p>Flow starts a session around a direction—beats, vocals, lo-fi, electronic, ambient or mixing. The structure is there when you need it, and out of the way when you don't.</p>
+        <div class="flow-count"><b>15</b><span>STARTER SESSIONS</span></div>
       </div>
-      <div class="workflow-copy" data-reveal data-parallax="-0.03">
-        <p class="eyebrow"><span class="section-number">03</span> FROM FIRST TAKE TO FINAL FILE</p>
-        <h2 id="workflow-title">A workflow<br>that <em>moves.</em></h2>
-        <p class="workflow-description" id="workflow-description">Start with a recording or an instrument. Set your input, count in, and capture a take directly into the session.</p>
-        <p class="workflow-detail" id="workflow-detail">RECORD AUDIO · COUNT-IN · PUNCH-IN</p>
-      </div>
-    </section>
-
-    <section class="spec-strip section-shell" aria-label="Sounce workstation specifications">
-      <div class="spec-intro"><p class="eyebrow">UNDER THE SURFACE</p><p>Small details.<br><em>Serious range.</em></p></div>
-      <div class="spec"><strong>48</strong><span>MAX TRACKS</span></div>
-      <div class="spec"><strong>15</strong><span>STARTER SESSIONS</span></div>
-      <div class="spec"><strong>06</strong><span>INTERNAL FX SLOTS / TRACK</span></div>
-      <div class="spec"><strong>24</strong><span>SYNTH VOICES</span></div>
+      <figure class="software-window flow-window" data-parallax="-0.055" data-tilt>
+        <div class="window-titlebar">
+          <div class="window-lights"><i></i><i></i><i></i></div>
+          <span class="window-name">SOUNCE / FLOW</span>
+          <span class="window-session">STARTER_LIBRARY</span>
+        </div>
+        <div class="window-toolbar"><span>STARTERS</span><span>GUIDED TASKS</span><span>RECENT</span><b>15 AVAILABLE</b></div>
+        <div class="window-image">
+          <img src="Sounce-7.png" width="1440" height="900" alt="Sounce Flow page displaying guided production tasks and starter sessions" loading="lazy">
+        </div>
+        <figcaption><span><i></i> FLOW / STARTER SESSION</span><span>FIG. 05 — GUIDED WORKFLOW</span></figcaption>
+      </figure>
     </section>
 
     <section class="download-section" id="download" aria-labelledby="download-title">
-      <div class="download-backdrop" data-parallax="0.07" aria-hidden="true"><div class="download-orbit"></div><div class="download-glow"></div></div>
-      <div class="download-content" data-reveal>
-        <p class="eyebrow"><span class="status-dot"></span> SOUNCE / PREVIEW 0.1.0</p>
-        <h2 id="download-title">Make something<br><em>that stays.</em></h2>
-        <p>Get the native Windows build. Install it, open a session and make some noise.</p>
+      <div class="download-sun" data-parallax="0.13" aria-hidden="true"></div>
+      <div class="download-copy" data-reveal>
+        <p class="eyebrow"><span class="live-dot"></span> SOUNCE / DEVELOPMENT PREVIEW 0.1.0</p>
+        <h2 id="download-title">Make something<br><em>that moves.</em></h2>
+        <p>A native Windows workstation. No account, no cloud session. Your work stays on your machine.</p>
         <div class="download-actions">
-          <a class="button button-primary" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Setup.exe"><span>Windows installer</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Portable.zip"><span>Portable ZIP</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Setup.exe"><span>Windows installer</span><span class="button-arrow">↗</span></a>
+          <a class="button button-secondary" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Portable.zip"><span>Portable ZIP</span><span class="button-arrow">↗</span></a>
         </div>
-        <div class="download-meta"><span>WINDOWS 10 / 11 · x64</span><span>UNSIGNED DEVELOPMENT PREVIEW</span><a href="https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1" target="_blank" rel="noopener noreferrer">RELEASE NOTES + CHECKSUMS ↗</a></div>
+        <div class="download-meta"><span>WINDOWS 10 / 11 · x64</span><span>UNSIGNED PREVIEW BUILD</span><a href="https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1" target="_blank" rel="noopener noreferrer">RELEASE NOTES + CHECKSUMS ↗</a></div>
       </div>
-      <div class="download-stamp" aria-hidden="true"><span>S</span><i>✳</i><span>MAKE SOUND</span></div>
+      <div class="download-seal" aria-hidden="true"><span>S</span><i>✳</i></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#top"><img src="mark.svg" width="26" height="26" alt=""><span>SOUNCE</span><span class="brand-period">.</span></a>
-    <p>For the things you haven't heard yet.</p>
-    <div class="footer-links"><a href="https://github.com/Arhaan-Siddiquee/Sounce" target="_blank" rel="noopener noreferrer">SOURCE ↗</a><a href="https://github.com/Arhaan-Siddiquee/Sounce/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a><a href="#top">BACK TO TOP ↑</a></div>
+    <a class="brand footer-brand" href="#top"><img src="mark.svg" width="24" height="24" alt=""><span>SOUNCE</span><span class="brand-slash">/</span></a>
+    <p>Record a fragment. Keep the feeling.</p>
+    <div class="footer-links">
+      <a href="https://github.com/Arhaan-Siddiquee/Sounce" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>
+      <a href="https://github.com/Arhaan-Siddiquee/Sounce/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
     <span class="footer-year">S / 2026</span>
   </footer>
 </body>
