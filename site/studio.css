@@ -527,3 +527,5 @@ body{background:#061317;color:#eee7d4}body:after{opacity:.17}
 [data-parallax]{translate:var(--parallax-x,0px) var(--parallax-y,0px);will-change:transform,translate}
 
 .capability-band{position:relative}.hero-plaque[data-parallax]{translate:none}
+
+.hero-copy[data-parallax]{translate:none}
