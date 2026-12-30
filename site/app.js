@@ -1,177 +1,241 @@
-
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer=window.matchMedia("(pointer: fine)").matches;
 
-// Navigation
-const menuToggle=document.querySelector(".menu-toggle"),mobileNav=document.getElementById("mobile-nav");
-menuToggle?.addEventListener("click",()=>{const expanded=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!expanded));menuToggle.setAttribute("aria-label",expanded?"Open navigation":"Close navigation");mobileNav.hidden=expanded;});
-mobileNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mobileNav.hidden=true;menuToggle?.setAttribute("aria-expanded","false");menuToggle?.setAttribute("aria-label","Open navigation");}));
+// Responsive navigation
+const menuToggle=document.querySelector(".menu-toggle");
+const mobileNav=document.getElementById("mobile-nav");
+menuToggle?.addEventListener("click",()=>{
+  const open=menuToggle.getAttribute("aria-expanded")==="true";
+  menuToggle.setAttribute("aria-expanded",String(!open));
+  menuToggle.setAttribute("aria-label",open?"Open navigation":"Close navigation");
+  mobileNav.hidden=open;
+});
+mobileNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  mobileNav.hidden=true;
+  menuToggle?.setAttribute("aria-expanded","false");
+  menuToggle?.setAttribute("aria-label","Open navigation");
+}));
 
-// Reveal individual sections as they enter the viewport.
-const revealElements=document.querySelectorAll("[data-reveal]");
-if(reducedMotion||!("IntersectionObserver" in window))revealElements.forEach(el=>el.classList.add("is-visible"));
-else{const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}}),{threshold:.1,rootMargin:"0px 0px -35px 0px"});revealElements.forEach(el=>observer.observe(el));}
+// Scroll reveals
+const revealItems=document.querySelectorAll("[data-reveal]");
+if(reducedMotion||!("IntersectionObserver" in window))revealItems.forEach(item=>item.classList.add("is-visible"));
+else{
+  const revealObserver=new IntersectionObserver((entries,observer)=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+  }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  revealItems.forEach(item=>revealObserver.observe(item));
+}
 
-// Multi-plane parallax. Each layer has its own depth coefficient.
-const parallaxNodes=[...document.querySelectorAll("[data-parallax]")],tiltNodes=[...document.querySelectorAll("[data-tilt]")];
-let px=0,py=0,tx=0,ty=0,parallaxFrame=0;
+// Multi-layer scroll + pointer parallax. The different depth values are intentional.
+const parallaxItems=[...document.querySelectorAll("[data-parallax]")];
+let pointerTargetX=0,pointerTargetY=0,pointerX=0,pointerY=0,parallaxFrame=0;
 if(finePointer&&!reducedMotion){
-  window.addEventListener("pointermove",e=>{tx=(e.clientX/Math.max(1,innerWidth)-.5)*2;ty=(e.clientY/Math.max(1,innerHeight)-.5)*2;},{passive:true});
-  document.documentElement.addEventListener("pointerleave",()=>{tx=0;ty=0;});
+  window.addEventListener("pointermove",event=>{
+    pointerTargetX=(event.clientX/Math.max(1,window.innerWidth)-.5)*2;
+    pointerTargetY=(event.clientY/Math.max(1,window.innerHeight)-.5)*2;
+  },{passive:true});
+  document.documentElement.addEventListener("pointerleave",()=>{pointerTargetX=0;pointerTargetY=0;});
 }
-function updateParallax(){
-  parallaxFrame=0;const vh=innerHeight||1;px+=(tx-px)*.08;py+=(ty-py)*.08;
-  parallaxNodes.forEach(node=>{
-    const r=node.getBoundingClientRect();if(r.bottom< -240||r.top>vh+240)return;
-    const depth=Number(node.dataset.parallax||0),center=(r.top+r.height*.5-vh*.5)/vh;
-    node.style.setProperty("--parallax-x",(reducedMotion?0:px*depth*19).toFixed(2)+"px");
-    node.style.setProperty("--parallax-y",(reducedMotion?0:Math.max(-65,Math.min(65,-center*depth*145))).toFixed(2)+"px");
-  });
+function renderParallax(){
+  parallaxFrame=0;
+  const vh=window.innerHeight||1;
+  pointerX+=(pointerTargetX-pointerX)*.09;
+  pointerY+=(pointerTargetY-pointerY)*.09;
+  for(const item of parallaxItems){
+    const rect=item.getBoundingClientRect();
+    if(rect.bottom< -220||rect.top>vh+220)continue;
+    const depth=Number(item.dataset.parallax||0);
+    const center=(rect.top+rect.height*.5-vh*.5)/vh;
+    const scrollY=reducedMotion?0:Math.max(-92,Math.min(92,-center*depth*185));
+    const mouseX=reducedMotion?0:pointerX*depth*25;
+    const mouseY=reducedMotion?0:pointerY*depth*13;
+    item.style.setProperty("--parallax-x",mouseX.toFixed(2)+"px");
+    item.style.setProperty("--parallax-y",(scrollY+mouseY).toFixed(2)+"px");
+  }
 }
-function queueParallax(){if(!parallaxFrame)parallaxFrame=requestAnimationFrame(updateParallax);}
+function queueParallax(){if(!parallaxFrame)parallaxFrame=requestAnimationFrame(renderParallax);}
 window.addEventListener("scroll",queueParallax,{passive:true});
 window.addEventListener("resize",queueParallax,{passive:true});
 if(finePointer&&!reducedMotion)window.addEventListener("pointermove",queueParallax,{passive:true});
 queueParallax();
-tiltNodes.forEach(frame=>{
+
+// Subtle 3D tilt on the application windows.
+document.querySelectorAll("[data-tilt]").forEach(panel=>{
   if(!finePointer||reducedMotion)return;
-  frame.addEventListener("pointermove",e=>{
-    const r=frame.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    frame.style.transform="perspective(1100px) rotateX("+(-y*2.3)+"deg) rotateY("+(x*2.8)+"deg)";
+  panel.addEventListener("pointermove",event=>{
+    const rect=panel.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width-.5;
+    const y=(event.clientY-rect.top)/rect.height-.5;
+    panel.style.transform="translate3d(var(--parallax-x,0),var(--parallax-y,0),0) perspective(1400px) rotateX("+(-y*1.7)+"deg) rotateY("+(x*2.2)+"deg)";
   });
-  frame.addEventListener("pointerleave",()=>{frame.style.transform="";});
+  panel.addEventListener("pointerleave",()=>{panel.style.transform="";});
 });
 
-// Real application screenshots and feature descriptions.
-const featureContent={
-  arrange:{image:"Sounce-0.png",alt:"Sounce multitrack arrangement with mixer and channel routing",kicker:"THE ARRANGEMENT",title:"See the whole<br><em>picture.</em>",description:"Build a track from clips, layers and movement. Trim, slip, fade, loop and reshape the arrangement without losing sight of the mix.",tags:["CLIP EDITING","MULTITRACK","ROUTING"],label:"ARRANGEMENT + MIXER",caption:"A session in motion."},
-  sequence:{image:"Sounce-2.png",alt:"Sounce MIDI step sequencer with a five-row pattern grid",kicker:"THE SEQUENCER",title:"Find the<br><em>rhythm.</em>",description:"Write patterns one hit at a time, or move into the piano roll for pitched ideas. Shape velocity, swing and timing as the pattern takes form.",tags:["STEP EDITOR","PIANO ROLL","MIDI"],label:"STEP SEQUENCER",caption:"Small steps. Full patterns."},
-  heat:{image:"Sounce-6.png",alt:"Sounce Heat panel with drive, color, output and mix controls",kicker:"THE HEAT PANEL",title:"Give it a<br><em>character.</em>",description:"Add color with ten drive circuits. Move from subtle saturation to rougher textures, then keep shaping the sound through the insert chain.",tags:["10 DRIVE CIRCUITS","SIX FX SLOTS","SOUND DESIGN"],label:"HEAT / DRIVE",caption:"Shape the tone, not the workflow."},
-  flow:{image:"Sounce-7.png",alt:"Sounce Flow guided production panel",kicker:"THE GUIDED WORKFLOW",title:"Start with<br><em>a spark.</em>",description:"Choose a starting point for beats, vocals, lo-fi, electronic, ambient or mixing. Flow gives you a direction without locking you into it.",tags:["GUIDED STARTS","15 TEMPLATES","ONE SESSION"],label:"FLOW / START HERE",caption:"A starting point, never a dead end."}
-};
-const featureButtons=[...document.querySelectorAll(".feature-tab")],featureImage=document.getElementById("feature-image"),featurePanel=document.getElementById("feature-panel");
-function selectFeature(key,focus=false){
-  const data=featureContent[key];if(!data||!featureImage)return;
-  featureButtons.forEach(b=>{const active=b.dataset.feature===key;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;if(active&&focus)b.focus();});
-  const activeButton=featureButtons.find(b=>b.dataset.feature===key);featurePanel?.setAttribute("aria-labelledby",activeButton?.id||"");
-  featureImage.classList.add("is-changing");
-  window.setTimeout(()=>{featureImage.src=data.image;featureImage.alt=data.alt;featureImage.onload=()=>featureImage.classList.remove("is-changing");if(featureImage.complete)featureImage.classList.remove("is-changing");},120);
-  document.getElementById("feature-kicker").textContent=data.kicker;document.getElementById("feature-title").innerHTML=data.title;document.getElementById("feature-description").textContent=data.description;document.getElementById("image-view-label").textContent=data.label;document.getElementById("image-caption").textContent=data.caption;
-  document.getElementById("feature-current").textContent=String(featureButtons.findIndex(b=>b.dataset.feature===key)+1).padStart(2,"0");
-  const tags=document.getElementById("feature-tags");tags.replaceChildren(...data.tags.map(tag=>{const span=document.createElement("span");span.textContent=tag;return span;}));
-}
-featureButtons.forEach((button,index)=>{
-  button.addEventListener("click",()=>selectFeature(button.dataset.feature));
-  button.addEventListener("keydown",e=>{
-    if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;e.preventDefault();let n=index;
-    if(e.key==="ArrowDown")n=(index+1)%featureButtons.length;
-    if(e.key==="ArrowUp")n=(index-1+featureButtons.length)%featureButtons.length;
-    if(e.key==="Home")n=0;if(e.key==="End")n=featureButtons.length-1;
-    selectFeature(featureButtons[n].dataset.feature,true);
-  });
-});
-
-// Interactive signal path.
-const workflow={
-  capture:{index:"01 / 04",text:"Capture a voice, a room or a loose fragment directly into the session. Count-in and punch controls keep the take inside the arrangement.",detail:"AUDIO INPUT · COUNT-IN · PUNCH",progress:.25},
-  arrange:{index:"02 / 04",text:"Move clips through time. Trim their edges, slip the source, draw fades, set loop bounds and gather important moments into named regions.",detail:"CLIPS · FADES · MARKERS · REGIONS",progress:.5},
-  process:{index:"03 / 04",text:"Let instruments and effects become part of the composition. Route channels, send a sidechain, and draw automation where the sound needs to move.",detail:"INSTRUMENTS · FX · ROUTING · AUTOMATION",progress:.75},
-  export:{index:"04 / 04",text:"Render the whole mix or take only the parts you need. Export WAV or FLAC, stems, a loop or named regions.",detail:"WAV · FLAC · STEMS · REGIONS",progress:1}
-};
-const signalButtons=[...document.querySelectorAll(".signal-node")],signalLine=document.querySelector(".signal-path-line span");
-signalButtons.forEach(button=>button.addEventListener("click",()=>{
-  const step=workflow[button.dataset.step];if(!step)return;
-  signalButtons.forEach(b=>{const active=b===button;b.classList.toggle("is-selected",active);b.setAttribute("aria-pressed",String(active));});
-  document.getElementById("workflow-description").textContent=step.text;
-  document.getElementById("workflow-detail").textContent=step.detail;
-  if(signalLine)signalLine.style.transform="scaleX("+step.progress+")";
-}));
-
-// A 3D sound atlas made from floating pigment bands and tangled teal filaments.
-async function initSoundAtlas(){
-  const canvas=document.getElementById("sound-canvas"),host=document.getElementById("visual-stage");
+// Three-dimensional painterly solar field.
+async function initAtlas(){
+  const canvas=document.getElementById("atlas-canvas");
+  const host=document.getElementById("hero-art");
   if(!canvas||!host)return;
   try{
     const T=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    const scene=new T.Scene();scene.fog=new T.FogExp2(0x061317,.018);
-    const camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,17.2);
+    const scene=new T.Scene();
+    const camera=new T.PerspectiveCamera(36,1,.1,100);
+    camera.position.set(0,0,16.5);
     const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.55));renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-    scene.add(new T.AmbientLight(0x95b6a9,1.45));
-    const teal=new T.PointLight(0x1c8b91,100,30,2);teal.position.set(-5,3,5);scene.add(teal);
-    const amber=new T.PointLight(0xff9951,86,25,2);amber.position.set(4,-2,4);scene.add(amber);
-    const bone=new T.PointLight(0xe9d9ae,35,20,2);bone.position.set(-1,6,1);scene.add(bone);
-    let seed=923741;
-    const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-    const range=(a,b)=>a+(b-a)*rand();
-    const roots=new T.Group(),bandsGroup=new T.Group(),orbits=new T.Group();scene.add(roots,bandsGroup,orbits);
-    const palette=[[0x0d5961,4.5,.77,-1.8,-.025],[0xe5d7b4,3.28,.72,.5,.018],[0x061216,2.18,.73,-.6,-.012],[0xe58d35,1.07,.66,1,.012],[0xb2d3c0,-.03,.78,-1.1,-.018],[0xe8d5ad,-1.2,.7,.8,.014],[0xd18a8b,-2.34,.72,-.3,-.014],[0xe96845,-3.46,.78,.9,.017],[0x0b4652,-4.62,.72,-1.4,-.01]];
-    const bands=palette.map(([color,y,height,z,tilt],index)=>{
-      const geometry=new T.PlaneGeometry(24,height,96,7),pos=geometry.attributes.position;
-      for(let i=0;i<pos.count;i++){
-        const x=pos.getX(i),py=pos.getY(i);
-        pos.setZ(i,Math.sin(x*.55+index*1.13)*.045+Math.sin(x*.18-index)*.07+Math.cos(py*5+x*.32)*.025);
-        pos.setY(i,py+Math.sin(x*.25+index)*tilt*x);
-      }
-      pos.needsUpdate=true;geometry.computeVertexNormals();
-      const material=new T.MeshStandardMaterial({color,roughness:.88,metalness:(color===0xe58d35||color===0xe96845)?.16:.04,side:T.DoubleSide});
-      const mesh=new T.Mesh(geometry,material);mesh.position.set(range(-.25,.25),y,z);mesh.rotation.z=tilt*.35;bandsGroup.add(mesh);
-      return{mesh,y,z,index};
-    });
-    const rootMats=[
-      new T.LineBasicMaterial({color:0x061114,transparent:true,opacity:.84}),
-      new T.LineBasicMaterial({color:0x0d353b,transparent:true,opacity:.82}),
-      new T.LineBasicMaterial({color:0x14747a,transparent:true,opacity:.58}),
-      new T.LineBasicMaterial({color:0x277e7c,transparent:true,opacity:.46}),
-      new T.LineBasicMaterial({color:0x23505a,transparent:true,opacity:.67})
-    ];
-    for(let i=0;i<185;i++){
-      const ys=range(-5.3,5.3),ye=ys+range(-2.3,2.3),sx=range(-13,-6),ex=range(6,13),bend=range(-2.9,2.9),z=range(-2.6,2.4);
-      const curve=new T.CubicBezierCurve3(new T.Vector3(sx,ys,z),new T.Vector3(range(-6,-1),ys+bend,z+range(-.5,.5)),new T.Vector3(range(1,6),ye-bend*.55,z+range(-.5,.5)),new T.Vector3(ex,ye,z));
-      roots.add(new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(62)),rootMats[Math.floor(rand()*rootMats.length)]));
-      if(i%2===0){
-        const p=curve.getPoint(range(.28,.78)),d=range(-1,1);
-        const branch=new T.CubicBezierCurve3(p,new T.Vector3(p.x+range(-1.1,1.1),p.y+d*.36,z+.05),new T.Vector3(p.x+range(-1.8,1.8),p.y+d*range(.6,1.4),z+.08),new T.Vector3(p.x+range(-2.4,2.4),p.y+d*range(1.1,2.1),z+.1));
-        roots.add(new T.Line(new T.BufferGeometry().setFromPoints(branch.getPoints(30)),rootMats[Math.floor(rand()*rootMats.length)]));
-      }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+    renderer.setClearColor(0,0);
+    renderer.outputColorSpace=T.SRGBColorSpace;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.22;
+
+    scene.add(new T.AmbientLight(0xe6cda0,1.2));
+    const sunLight=new T.PointLight(0xffc97a,150,28,2);sunLight.position.set(-3,3,4);scene.add(sunLight);
+    const redLight=new T.PointLight(0xd42d3c,90,24,2);redLight.position.set(-4,-3,3);scene.add(redLight);
+    const tealLight=new T.PointLight(0x477c79,100,26,2);tealLight.position.set(5,2,-1);scene.add(tealLight);
+
+    const root=new T.Group(),radiance=new T.Group(),orbits=new T.Group();
+    scene.add(root,radiance,orbits);
+
+    // Deterministic random field for reproducible filaments and pigment flecks.
+    let seed=781932;
+    const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+    const range=(a,b)=>a+(b-a)*random();
+
+    // Sun and corona.
+    const sunGeometry=new T.IcosahedronGeometry(1.13,5);
+    const sunPosition=sunGeometry.attributes.position;
+    for(let i=0;i<sunPosition.count;i++){
+      const v=new T.Vector3().fromBufferAttribute(sunPosition,i);
+      const n=1+Math.sin(v.x*7.4+v.y*9.2)*.018+Math.cos(v.z*8.1-v.x*4.3)*.023+Math.sin((v.x+v.y)*15)*.009;
+      v.multiplyScalar(n);sunPosition.setXYZ(i,v.x,v.y,v.z);
     }
-    const fleckPositions=new Float32Array(780);
-    for(let i=0;i<260;i++){fleckPositions[i*3]=range(-11,11);fleckPositions[i*3+1]=range(-5.3,5.3);fleckPositions[i*3+2]=range(1.3,3.6);}
-    const fleckGeometry=new T.BufferGeometry();fleckGeometry.setAttribute("position",new T.BufferAttribute(fleckPositions,3));
-    const flecks=new T.Points(fleckGeometry,new T.PointsMaterial({color:0xb1d4c0,size:.027,transparent:true,opacity:.55,sizeAttenuation:true}));orbits.add(flecks);
-    const moonSpecs=[[-4.7,1.02,2.6,.29,0xf2ac48],[2.4,-1.35,2.2,.2,0x238a98],[5.1,-3.18,2.7,.36,0xe9744b],[-2.2,-4.12,2.5,.16,0xb7d8c3],[6.2,2.9,2.1,.13,0xe6d6b5],[-6.8,-2.55,2.3,.12,0xd77b7a]];
-    const moons=moonSpecs.map(([x,y,z,r,color],i)=>{
-      const mesh=new T.Mesh(new T.SphereGeometry(r,32,24),new T.MeshStandardMaterial({color,roughness:.68,metalness:.12,emissive:color,emissiveIntensity:.12}));
-      mesh.position.set(x,y,z);mesh.userData.phase=i*1.7;orbits.add(mesh);
-      const halo=new T.Mesh(new T.TorusGeometry(r*1.42,.008,5,72),new T.MeshBasicMaterial({color,transparent:true,opacity:.55}));
-      halo.position.copy(mesh.position);halo.rotation.set(.7+i*.18,.2,i*.5);orbits.add(halo);return mesh;
+    sunGeometry.computeVertexNormals();
+    const sunMaterial=new T.MeshStandardMaterial({color:0x9e1f2c,roughness:.86,metalness:.08,emissive:0x481019,emissiveIntensity:.54,flatShading:true});
+    const sun=new T.Mesh(sunGeometry,sunMaterial);
+    sun.position.set(-3.35,2.35,1.25);root.add(sun);
+    const corona=new T.Mesh(new T.SphereGeometry(1.31,48,32),new T.MeshBasicMaterial({color:0xf4d9a4,transparent:true,opacity:.54,side:T.BackSide}));
+    corona.position.copy(sun.position);root.add(corona);
+    const coronaOuter=new T.Mesh(new T.SphereGeometry(1.55,48,32),new T.MeshBasicMaterial({color:0xe7b765,transparent:true,opacity:.12,side:T.BackSide}));
+    coronaOuter.position.copy(sun.position);root.add(coronaOuter);
+    const redCore=new T.Mesh(new T.SphereGeometry(.97,40,28),new T.MeshBasicMaterial({color:0xb82030,transparent:true,opacity:.42}));
+    redCore.position.copy(sun.position);redCore.position.z+=.09;root.add(redCore);
+
+    // A second smaller body lower in the composition.
+    const secondSun=new T.Mesh(new T.IcosahedronGeometry(.67,4),new T.MeshStandardMaterial({color:0xc32a31,roughness:.78,emissive:0x6f111d,emissiveIntensity:.56,flatShading:true}));
+    secondSun.position.set(-4.35,-2.65,2.0);root.add(secondSun);
+    const secondHalo=new T.Mesh(new T.SphereGeometry(.82,36,28),new T.MeshBasicMaterial({color:0xf1bb68,transparent:true,opacity:.56,side:T.BackSide}));
+    secondHalo.position.copy(secondSun.position);root.add(secondHalo);
+
+    // Many fine rays, with varied length, brightness and slight curvature.
+    const rayPositions=[];
+    for(let i=0;i<460;i++){
+      const a=(i/460)*Math.PI*2+range(-.012,.012);
+      const inner=range(1.38,1.58),outer=range(2.3,8.7);
+      const curve=range(-.2,.2);
+      const x0=sun.position.x+Math.cos(a)*inner,y0=sun.position.y+Math.sin(a)*inner;
+      const x1=sun.position.x+Math.cos(a+.045)*outer,y1=sun.position.y+Math.sin(a+.045)*outer;
+      const mx=(x0+x1)*.5+Math.cos(a+Math.PI/2)*curve,my=(y0+y1)*.5+Math.sin(a+Math.PI/2)*curve;
+      rayPositions.push(x0,y0,range(-.7,.8),mx,my,range(-.6,.9),mx,my,range(-.6,.9),x1,y1,range(-.6,1.0));
+    }
+    const rayGeo=new T.BufferGeometry();rayGeo.setAttribute("position",new T.Float32BufferAttribute(rayPositions,3));
+    radiance.add(new T.LineSegments(rayGeo,new T.LineBasicMaterial({color:0xffe2a7,transparent:true,opacity:.27})));
+
+    // Sweeping painterly currents, in oxidised teal, soot, crimson and mineral gold.
+    const strandMats=[
+      new T.LineBasicMaterial({color:0x18393b,transparent:true,opacity:.84}),
+      new T.LineBasicMaterial({color:0x285b5a,transparent:true,opacity:.78}),
+      new T.LineBasicMaterial({color:0x477b75,transparent:true,opacity:.65}),
+      new T.LineBasicMaterial({color:0x441b27,transparent:true,opacity:.82}),
+      new T.LineBasicMaterial({color:0x9b3b39,transparent:true,opacity:.65}),
+      new T.LineBasicMaterial({color:0xe3a75d,transparent:true,opacity:.48})
+    ];
+    for(let i=0;i<210;i++){
+      const startX=range(-8.8,8.8),startY=range(-4.8,5.2);
+      const endX=startX+range(-5.8,5.8),endY=startY+range(-2.1,2.1);
+      const bend=range(-2.5,2.5),z=range(-2.3,1.5);
+      const curve=new T.CubicBezierCurve3(
+        new T.Vector3(startX,startY,z),
+        new T.Vector3(startX+range(-2.8,2.8),startY+bend,z+range(-.3,.4)),
+        new T.Vector3(endX+range(-2.3,2.3),endY-bend*.65,z+range(-.3,.4)),
+        new T.Vector3(endX,endY,z)
+      );
+      const points=curve.getPoints(42);
+      const geometry=new T.BufferGeometry().setFromPoints(points);
+      root.add(new T.Line(geometry,strandMats[Math.floor(random()*strandMats.length)]));
+    }
+
+    // A small family of fine, engraved orbit paths around each body.
+    const orbitSpecs=[
+      {x:-3.35,y:2.35,z:.2,r:1.76,rx:1.12,ry:.16,rz:.32},
+      {x:-3.35,y:2.35,z:-.1,r:2.02,rx:.82,ry:.7,rz:-.24},
+      {x:-4.35,y:-2.65,z:.8,r:.98,rx:1.2,ry:.2,rz:.6}
+    ];
+    orbitSpecs.forEach((o)=>{
+      const ring=new T.Mesh(new T.TorusGeometry(o.r,.008,6,180),new T.MeshBasicMaterial({color:0xf0d39a,transparent:true,opacity:.42}));
+      ring.position.set(o.x,o.y,o.z);ring.rotation.set(o.rx,o.ry,o.rz);orbits.add(ring);
     });
-    let w=0,h=0,frame=0,visible=!document.hidden,scroll=0;
-    const resize=()=>{const r=host.getBoundingClientRect(),nw=Math.max(1,Math.floor(r.width)),nh=Math.max(1,Math.floor(r.height));if(nw===w&&nh===h)return;w=nw;h=nh;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
-    const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(host);resize();
-    const draw=now=>{
-      frame=0;if(!visible)return;const time=now*.00016;
-      px+=(tx-px)*.035;py+=(ty-py)*.035;
-      const next=Math.min(1,Math.max(0,window.scrollY/Math.max(1,innerHeight*1.2)));scroll+=(next-scroll)*.035;
-      const thump=Math.pow(Math.max(0,Math.sin(time*5.3)),12);
-      camera.position.x+=(px*.52-camera.position.x)*.025;
-      camera.position.y+=(-py*.25+scroll*.55-camera.position.y)*.018;
-      camera.position.z=17.2-scroll*.8;camera.lookAt(0,scroll*-.22,0);
-      roots.rotation.y=Math.sin(time*.5)*.025+px*.018;roots.rotation.x=Math.cos(time*.4)*.016+py*.012;
-      roots.position.x=px*-.12;roots.position.y=Math.sin(time*.75)*.035+scroll*.18;
-      roots.scale.setScalar(1+thump*.012);bandsGroup.rotation.y=px*.012;
-      bands.forEach((b,i)=>{const d=i%3-1;b.mesh.position.x=Math.sin(time+i*.77)*.075+px*d*.16;b.mesh.position.y=b.y+Math.sin(time*.65+i*.6)*.045+scroll*(i-4)*.045;b.mesh.position.z=b.z+py*d*.08;b.mesh.scale.y=1+thump*.055;});
-      orbits.rotation.y=-time*.12+px*.025;flecks.rotation.z=Math.sin(time*.65)*.018;
-      moons.forEach(m=>{m.position.y+=Math.sin(time*1.3+m.userData.phase)*.0008;m.rotation.y+=.0012;});
-      teal.intensity=92+Math.sin(time*4.2)*8+thump*26;amber.intensity=78+Math.max(0,Math.sin(time*2.25))*16+thump*25;
-      renderer.render(scene,camera);if(!reducedMotion)frame=requestAnimationFrame(draw);
+
+    // Tiny suspended flecks behave like dust and fragments of pigment.
+    const dustPositions=new Float32Array(960);
+    for(let i=0;i<320;i++){dustPositions[i*3]=range(-9,9);dustPositions[i*3+1]=range(-5.6,5.6);dustPositions[i*3+2]=range(-1,3.3);}
+    const dustGeometry=new T.BufferGeometry();dustGeometry.setAttribute("position",new T.BufferAttribute(dustPositions,3));
+    const dust=new T.Points(dustGeometry,new T.PointsMaterial({color:0xf0d9aa,size:.025,transparent:true,opacity:.57,sizeAttenuation:true}));
+    orbits.add(dust);
+
+    let width=0,height=0,frame=0,visible=!document.hidden,scrollDepth=0;
+    const resize=()=>{
+      const rect=host.getBoundingClientRect(),w=Math.max(1,Math.floor(rect.width)),h=Math.max(1,Math.floor(rect.height));
+      if(w===width&&h===height)return;width=w;height=h;
+      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    };
+    const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize();
+
+    const draw=(now)=>{
+      frame=0;if(!visible)return;
+      const time=now*.00012;
+      pointerX+=(pointerTargetX-pointerX)*.035;
+      pointerY+=(pointerTargetY-pointerY)*.035;
+      const scrollTarget=Math.min(1,Math.max(0,window.scrollY/Math.max(1,window.innerHeight*1.5)));
+      scrollDepth+=(scrollTarget-scrollDepth)*.025;
+      const pulse=Math.pow(Math.max(0,Math.sin(time*4.4)),12);
+      camera.position.x+=(pointerX*.62-camera.position.x)*.022;
+      camera.position.y+=(-pointerY*.38+scrollDepth*.5-camera.position.y)*.02;
+      camera.position.z=16.5-scrollDepth*.72;
+      camera.lookAt(0,-scrollDepth*.25,0);
+      root.rotation.y=pointerX*.025+Math.sin(time*.32)*.016;
+      root.rotation.x=pointerY*.019+Math.cos(time*.27)*.012;
+      root.position.y=Math.sin(time*.54)*.045+scrollDepth*.14;
+      radiance.rotation.z=Math.sin(time*.2)*.006+pointerX*.007;
+      orbits.rotation.y=-time*.12+pointerX*.018;
+      sun.scale.setScalar(1+pulse*.018);
+      corona.scale.setScalar(1+pulse*.035);
+      secondSun.scale.setScalar(1+pulse*.025);
+      sunMaterial.emissiveIntensity=.48+pulse*.22;
+      sunLight.intensity=145+pulse*45;
+      redLight.intensity=88+pulse*20;
+      dust.rotation.z=Math.sin(time*.18)*.012;
+      renderer.render(scene,camera);
+      if(!reducedMotion)frame=requestAnimationFrame(draw);
     };
     const start=()=>{if(visible&&!reducedMotion&&!frame)frame=requestAnimationFrame(draw);};
     const stop=()=>{visible=false;if(frame)cancelAnimationFrame(frame);frame=0;};
-    document.addEventListener("visibilitychange",()=>{visible=!document.hidden;if(visible&&reducedMotion)renderer.render(scene,camera);else if(visible)start();else stop();});
-    host.addEventListener("pointerleave",()=>{tx=0;ty=0;});
+    const heroObserver=new IntersectionObserver(entries=>{
+      const entry=entries[0];visible=entry.isIntersecting&&!document.hidden;
+      if(visible&&!reducedMotion)start();
+      if(!visible)stop();
+      if(visible&&reducedMotion)renderer.render(scene,camera);
+    },{threshold:0.02});
+    heroObserver.observe(host);
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden)stop();
+      else{visible=true;if(reducedMotion)renderer.render(scene,camera);else start();}
+    });
+    host.addEventListener("pointerleave",()=>{pointerTargetX=0;pointerTargetY=0;});
     window.addEventListener("resize",resize,{passive:true});
     if(reducedMotion)renderer.render(scene,camera);else start();
-  }catch(error){document.documentElement.classList.add("scene-fallback");console.warn("Layered sound artwork fallback active.",error);}
+  }catch(error){
+    document.documentElement.classList.add("scene-fallback");
+    console.warn("Sounce solar field fallback active.",error);
+  }
 }
-initSoundAtlas();
+initAtlas();
