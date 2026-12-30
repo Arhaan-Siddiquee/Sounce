@@ -66,7 +66,7 @@ document.querySelectorAll("[data-tilt]").forEach(panel=>{
     const rect=panel.getBoundingClientRect();
     const x=(event.clientX-rect.left)/rect.width-.5;
     const y=(event.clientY-rect.top)/rect.height-.5;
-    panel.style.transform="translate3d(var(--parallax-x,0),var(--parallax-y,0),0) perspective(1400px) rotateX("+(-y*1.7)+"deg) rotateY("+(x*2.2)+"deg)";
+    panel.style.transform="perspective(1400px) rotateX("+(-y*1.7)+"deg) rotateY("+(x*2.2)+"deg)";
   });
   panel.addEventListener("pointerleave",()=>{panel.style.transform="";});
 });
@@ -183,10 +183,17 @@ async function initAtlas(){
     orbits.add(dust);
 
     let width=0,height=0,frame=0,pageVisible=!document.hidden,heroVisible=false,scrollDepth=0;
+    let viewCenterX=0,viewCenterY=0,cameraBaseZ=16.5;
     const resize=()=>{
       const rect=host.getBoundingClientRect(),w=Math.max(1,Math.floor(rect.width)),h=Math.max(1,Math.floor(rect.height));
       if(w===width&&h===height)return;width=w;height=h;
-      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+      const aspect=w/h;
+      viewCenterX=aspect<.45?-2.5:aspect<.7?-1.8:aspect<1?-.8:0;
+      viewCenterY=aspect<.6?.35:0;
+      camera.fov=aspect<.76?46:aspect<1?40:36;
+      cameraBaseZ=aspect<.76?18.5:aspect<1?17.5:16.5;
+      camera.position.set(viewCenterX,viewCenterY,cameraBaseZ);
+      renderer.setSize(w,h,false);camera.aspect=aspect;camera.updateProjectionMatrix();
     };
     const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize();
 
@@ -198,10 +205,10 @@ async function initAtlas(){
       const scrollTarget=Math.min(1,Math.max(0,window.scrollY/Math.max(1,window.innerHeight*1.5)));
       scrollDepth+=(scrollTarget-scrollDepth)*.025;
       const pulse=Math.pow(Math.max(0,Math.sin(time*4.4)),12);
-      camera.position.x+=(pointerX*.62-camera.position.x)*.022;
-      camera.position.y+=(-pointerY*.38+scrollDepth*.5-camera.position.y)*.02;
-      camera.position.z=16.5-scrollDepth*.72;
-      camera.lookAt(0,-scrollDepth*.25,0);
+      camera.position.x+=(viewCenterX+pointerX*.34-camera.position.x)*.022;
+      camera.position.y+=(viewCenterY-pointerY*.3+scrollDepth*.42-camera.position.y)*.02;
+      camera.position.z=cameraBaseZ-scrollDepth*.55;
+      camera.lookAt(viewCenterX,viewCenterY-scrollDepth*.2,0);
       root.rotation.y=pointerX*.025+Math.sin(time*.32)*.016;
       root.rotation.x=pointerY*.019+Math.cos(time*.27)*.012;
       root.position.y=Math.sin(time*.54)*.045+scrollDepth*.14;
