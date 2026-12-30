@@ -120,16 +120,11 @@ async function initAtlas(){
     const redCore=new T.Mesh(new T.SphereGeometry(.97,40,28),new T.MeshBasicMaterial({color:0xb82030,transparent:true,opacity:.42}));
     redCore.position.copy(sun.position);redCore.position.z+=.09;root.add(redCore);
 
-    // A second smaller body lower in the composition.
-    const secondSun=new T.Mesh(new T.IcosahedronGeometry(.67,4),new T.MeshStandardMaterial({color:0xc32a31,roughness:.78,emissive:0x6f111d,emissiveIntensity:.56,flatShading:true}));
-    secondSun.position.set(-4.35,-2.65,2.0);root.add(secondSun);
-    const secondHalo=new T.Mesh(new T.SphereGeometry(.82,36,28),new T.MeshBasicMaterial({color:0xf1bb68,transparent:true,opacity:.56,side:T.BackSide}));
-    secondHalo.position.copy(secondSun.position);root.add(secondHalo);
-
     // Many fine rays, with varied length, brightness and slight curvature.
     const rayPositions=[];
-    for(let i=0;i<460;i++){
-      const a=(i/460)*Math.PI*2+range(-.012,.012);
+    const rayCount=window.innerWidth<760?190:300;
+    for(let i=0;i<rayCount;i++){
+      const a=(i/rayCount)*Math.PI*2+range(-.012,.012);
       const inner=range(1.38,1.58),outer=range(2.3,8.7);
       const curve=range(-.2,.2);
       const x0=sun.position.x+Math.cos(a)*inner,y0=sun.position.y+Math.sin(a)*inner;
@@ -142,14 +137,15 @@ async function initAtlas(){
 
     // Sweeping painterly currents, in oxidised teal, soot, crimson and mineral gold.
     const strandMats=[
-      new T.LineBasicMaterial({color:0x18393b,transparent:true,opacity:.84}),
-      new T.LineBasicMaterial({color:0x285b5a,transparent:true,opacity:.78}),
-      new T.LineBasicMaterial({color:0x477b75,transparent:true,opacity:.65}),
-      new T.LineBasicMaterial({color:0x441b27,transparent:true,opacity:.82}),
-      new T.LineBasicMaterial({color:0x9b3b39,transparent:true,opacity:.65}),
-      new T.LineBasicMaterial({color:0xe3a75d,transparent:true,opacity:.48})
+      new T.LineBasicMaterial({color:0x18393b,transparent:true,opacity:.55}),
+      new T.LineBasicMaterial({color:0x285b5a,transparent:true,opacity:.48}),
+      new T.LineBasicMaterial({color:0x477b75,transparent:true,opacity:.38}),
+      new T.LineBasicMaterial({color:0x441b27,transparent:true,opacity:.52}),
+      new T.LineBasicMaterial({color:0x9b3b39,transparent:true,opacity:.35}),
+      new T.LineBasicMaterial({color:0x8b7351,transparent:true,opacity:.24})
     ];
-    for(let i=0;i<210;i++){
+    const strandCount=window.innerWidth<760?72:122;
+    for(let i=0;i<strandCount;i++){
       const startX=range(-8.8,8.8),startY=range(-4.8,5.2);
       const endX=startX+range(-5.8,5.8),endY=startY+range(-2.1,2.1);
       const bend=range(-2.5,2.5),z=range(-2.3,1.5);
@@ -216,7 +212,6 @@ async function initAtlas(){
       orbits.rotation.y=-time*.12+pointerX*.018;
       sun.scale.setScalar(1+pulse*.018);
       corona.scale.setScalar(1+pulse*.035);
-      secondSun.scale.setScalar(1+pulse*.025);
       sunMaterial.emissiveIntensity=.48+pulse*.22;
       sunLight.intensity=145+pulse*45;
       redLight.intensity=88+pulse*20;
