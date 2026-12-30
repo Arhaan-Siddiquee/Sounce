@@ -238,14 +238,12 @@ async function initSoundScene() {
 
     const particleCount = 85;
     const particlePositions = new Float32Array(particleCount * 3);
-    const particlePhases = [];
     for (let i = 0; i < particleCount; i += 1) {
       const angle = (i / particleCount) * Math.PI * 2;
       const radius = 2.5 + Math.sin(i * 12.989) * 0.18;
       particlePositions[i * 3] = Math.cos(angle) * radius;
       particlePositions[i * 3 + 1] = Math.sin(angle * 1.7) * 1.75;
       particlePositions[i * 3 + 2] = Math.sin(angle) * radius * 0.24;
-      particlePhases.push(angle);
     }
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
