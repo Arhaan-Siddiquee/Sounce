@@ -6,3 +6,6 @@
 *.sounce
 *.wav
 .DS_Store
+/stage/
+/evidence/
+/benchmark.csv

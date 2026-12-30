@@ -3,6 +3,7 @@
 #include <juce_audio_devices/juce_audio_devices.h>
 namespace sounce {
 struct Take { juce::File file; int trackId=0; Frame start=0; juce::String error; };
+void benchmarkAudio();
 class Engine {
 public:
     Engine(); ~Engine();
@@ -12,7 +13,7 @@ public:
     void seek(Frame);
     void play(bool);
     Status status() const;
-    juce::String record(juce::File wav,int trackId);
+    juce::String record(juce::File wav,int trackId,Frame punchIn=-1,Frame punchOut=-1,int countInBars=0);
     Take finish();
     void midi(int trackId, const juce::MidiMessage&);
     // Null backend & offline rendering, no device. Use separate instance for export.

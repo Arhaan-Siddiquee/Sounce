@@ -12,9 +12,47 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Configure Visual Studio 2022
         run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
       - name: Compile
         run: cmake --build build --config Release --parallel 3 -- /p:CL_MPCount=3
-      - name: Run tests
-        run: ctest --test-dir build -C Release --output-on-failure --timeout 180
+      - name: Test workstation
+        run: |
+          ctest --test-dir build -C Release -V --timeout 180
+          if ($LASTEXITCODE) {
+            if (Test-Path build/sounce-failure.log) { Get-Content build/sounce-failure.log }
+            throw 'Acceptance tests failed'
+          }
+      - name: Package, install, test, uninstall and verify portable build
+        run: ./packaging/windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sounce-Windows-x64
+          path: out/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sounce-Verification
+          path: evidence/
+          if-no-files-found: error
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release Sounce ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Sounce-Windows-x64
+          path: out
+      - name: Publish verified preview and corresponding source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          sha256sum --check SHA256SUMS.txt
+          gh release create v0.1.0-preview.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Sounce 0.1.0 • Windows preview 1" --notes "Native Windows 10/11 x64 DAW. Choose Setup.exe or extract Portable.zip. Unsigned preview. WASAPI, stereo, 48 tracks, up to six internal effects per track. Trusted VST3 plugins run in process. No ASIO or plugin latency compensation. Automated tests use synthetic input. See the bundled user guide, implementation status and benchmark for limits. The project and JUCE source archives together provide corresponding source." ./*
+          gh release view v0.1.0-preview.1 --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | [.name,.size,.state] | @tsv)'
