@@ -182,7 +182,7 @@ async function initAtlas(){
     const dust=new T.Points(dustGeometry,new T.PointsMaterial({color:0xf0d9aa,size:.025,transparent:true,opacity:.57,sizeAttenuation:true}));
     orbits.add(dust);
 
-    let width=0,height=0,frame=0,visible=!document.hidden,scrollDepth=0;
+    let width=0,height=0,frame=0,pageVisible=!document.hidden,heroVisible=false,scrollDepth=0;
     const resize=()=>{
       const rect=host.getBoundingClientRect(),w=Math.max(1,Math.floor(rect.width)),h=Math.max(1,Math.floor(rect.height));
       if(w===width&&h===height)return;width=w;height=h;
@@ -191,7 +191,7 @@ async function initAtlas(){
     const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);resize();
 
     const draw=(now)=>{
-      frame=0;if(!visible)return;
+      frame=0;if(!pageVisible||!heroVisible)return;
       const time=now*.00012;
       pointerX+=(pointerTargetX-pointerX)*.035;
       pointerY+=(pointerTargetY-pointerY)*.035;
@@ -217,18 +217,20 @@ async function initAtlas(){
       renderer.render(scene,camera);
       if(!reducedMotion)frame=requestAnimationFrame(draw);
     };
-    const start=()=>{if(visible&&!reducedMotion&&!frame)frame=requestAnimationFrame(draw);};
-    const stop=()=>{visible=false;if(frame)cancelAnimationFrame(frame);frame=0;};
+    const start=()=>{if(heroVisible&&pageVisible&&!reducedMotion&&!frame)frame=requestAnimationFrame(draw);};
+    const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+    const syncVisibility=()=>{
+      if(heroVisible&&pageVisible){if(reducedMotion)renderer.render(scene,camera);else start();}
+      else stop();
+    };
     const heroObserver=new IntersectionObserver(entries=>{
-      const entry=entries[0];visible=entry.isIntersecting&&!document.hidden;
-      if(visible&&!reducedMotion)start();
-      if(!visible)stop();
-      if(visible&&reducedMotion)renderer.render(scene,camera);
+      heroVisible=entries[0].isIntersecting;
+      syncVisibility();
     },{threshold:0.02});
     heroObserver.observe(host);
     document.addEventListener("visibilitychange",()=>{
-      if(document.hidden)stop();
-      else{visible=true;if(reducedMotion)renderer.render(scene,camera);else start();}
+      pageVisible=!document.hidden;
+      syncVisibility();
     });
     host.addEventListener("pointerleave",()=>{pointerTargetX=0;pointerTargetY=0;});
     window.addEventListener("resize",resize,{passive:true});
