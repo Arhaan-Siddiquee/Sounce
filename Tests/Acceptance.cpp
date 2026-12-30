@@ -9,7 +9,7 @@ void Workstation::checkGui(File target){
     for(int i=0;i<136;++i)engine.process(nullptr,0,b.getArrayOfWritePointers(),2,256);
     require(status().playing&&status().position>0,"Transport not running");
     for(int page=0;page<=7;++page){
-        editor(page);auto image=createComponentSnapshot(getLocalBounds(),true);
+        editor(page);auto image=createComponentSnapshot(getLocalBounds(),true,1.0f,SoftwareImageType{});
         require(image.isValid()&&image.getWidth()==1440&&image.getHeight()==900,"Studio layout");
         if(target!=File{}){
             auto png=target.getChildFile("Sounce-"+String(page)+".png");png.deleteFile();FileOutputStream stream(png);

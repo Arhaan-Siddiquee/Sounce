@@ -53,8 +53,9 @@ if ($LASTEXITCODE) { throw 'Project archive failed' }
 tar.exe -czf out/JUCE-9.0.7-source.tar.gz -C build/_deps juce-src
 if ($LASTEXITCODE) { throw 'Dependency archive failed' }
 Copy-Item evidence\benchmark.csv out\Windows-benchmark.csv
-Get-ChildItem out -File | Sort-Object Name | ForEach-Object {
+$hashes = Get-ChildItem out -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | Sort-Object Name | ForEach-Object {
     $digest = (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()
     "$digest  $($_.Name)"
-} | Set-Content -Path out\SHA256SUMS.txt -Encoding ascii
+}
+[IO.File]::WriteAllText("$root\out\SHA256SUMS.txt", ($hashes -join "`n") + "`n", [Text.Encoding]::ASCII)
 Get-Content out\SHA256SUMS.txt

@@ -71,9 +71,23 @@ void testMidiEditor() {
         track.kind=kind;
         for(auto page:{1,2,3}) {
             host.editor(page);
-            juce::Image canvas(juce::Image::RGB,1116,240,true);
-            juce::Graphics g(canvas);panel->paintEntireComponent(g,true);
-            check(canvas.getPixelAt(15,15)!=juce::Colours::black,"Editor surface");
+            // Inspect only completed CPU surfaces. Direct2D can defer painting until
+            // the graphics context is released, and text rasterization varies by OS.
+            juce::Image canvas(juce::Image::RGB,1116,240,true,juce::SoftwareImageType{});
+            {
+                juce::Graphics graphics(canvas);
+                panel->paintEntireComponent(graphics,true);
+            }
+            juce::Image::BitmapData bitmap(canvas,juce::Image::BitmapData::readOnly);
+            int painted=0,highlights=0;
+            for(int y=0;y<bitmap.height;y+=3)for(int x=0;x<bitmap.width;x+=3){
+                auto pixel=bitmap.getPixelColour(x,y);
+                int intensity=pixel.getRed()+pixel.getGreen()+pixel.getBlue();
+                painted+=intensity>12;
+                highlights+=intensity>320;
+            }
+            check(painted>20000,"Editor background did not cover the view");
+            check(highlights>100,"Editor controls and content did not render");
         }
     }
 }

@@ -14,7 +14,7 @@ Branch **main**. Windows preview **v0.1.0-preview.1**. The tag identifies the so
 | Export | Partial | Reopened stereo WAV, normalized mono FLAC region and MIDI round trip. Cancel preserves the existing file. Batch stems and loudness metering implemented. No MP3 encoding. Loudness has no independent certification. |
 | Flow, Studio, OLED, surface and controls | Implemented | Offscreen JUCE paint and interaction tests. Full Windows manual testing, accessibility and high-DPI tuning pending. |
 | Automation | Partial | Drawn and editable gain, pan, send, synth cutoff and FX lanes. No write/latch recording, spline tools or envelope follower mapping. |
-| VST3 | Partial | Directory discovery, filtering, favorites, load guard, editor, parameters, state and offline restore. One stereo insert and first class per bundle. In-process. No sandbox or delay compensation. Third-party validation pending. |
+| VST3 | Partial | Directory discovery, filtering, favorites, load guard, editor, parameters, state and offline restore. One stereo insert and first class per bundle. In-process. No sandbox or delay compensation. Linux VST3 gain and state round trip verified. Vendor and Windows validation pending. |
 | Library, presets, preferences and helpers | Implemented | Live preview, file navigation, tags, favorites, chains, search, gain comparison, silence detection, custom shortcuts and local settings. Manual verification pending. |
 | Windows installer | Implemented | Windows CI checks setup, installed binary hash, self-test, launch, uninstaller and portable launch. Unsigned build. |
 | ASIO, physical multichannel I/O | Not started | WASAPI via JUCE is the primary Windows backend. |
@@ -23,6 +23,8 @@ Branch **main**. Windows preview **v0.1.0-preview.1**. The tag identifies the so
 ## Tests and performance
 
 The integrated Linux Release build with GCC 14.2 and JUCE 9.0.7 passed CTest. The journey captured test input, split and automated a clip, added a synth, saved, reopened, rendered and played the output through a fresh null engine. The verification run measured -10.5 dBFS peak, -17.9 dB RMS and -13.2 LUFS. These figures describe the test mix only.
+
+[Verification details](VERIFICATION.md) include the 30-minute synthetic recording and VST3 fixture tests.
 
 [Linux measurements](linux-benchmark.csv) cover four seconds per case with 256-frame callbacks and mixed instrument and audio channels. At 48 kHz the measured wall ratios were 0.028, 0.057 and 0.136 for 8, 16 and 32 tracks. Four 32-track blocks exceeded their deadline. At 96 kHz the ratios were 0.054, 0.112 and 0.256. Sixteen 32-track blocks exceeded their deadline. Shared runner scheduling affects these timings. No physical driver was connected. The Windows package includes a separate benchmark CSV in the release assets.
 
