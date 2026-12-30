@@ -278,7 +278,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 .download-section { position: relative; isolation: isolate; min-height: 620px; display: flex; align-items: center; padding: 110px var(--page-pad); overflow: hidden; background: #0d0f12; border-bottom: 1px solid var(--line); }
 .download-backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.download-orbit { position: absolute; width: 670px; aspect-ratio: 1; right: 5%; top: 50%; transform: translateY(-50%); border: 1px solid rgba(242,166,66,.12); border-radius: 50%; box-shadow: 0 0 0 65px rgba(242,166,66,.025), 0 0 0 130px rgba(242,166,66,.018), 0 0 0 200px rgba(242,166,66,.012); animation: ring-breathe 5s ease-in-out infinite; }
+.download-orbit { position: absolute; width: 670px; aspect-ratio: 1; right: 5%; top: 50%; transform: translateY(-50%); border: 1px solid rgba(242,166,66,.12); border-radius: 50%; box-shadow: 0 0 0 65px rgba(242,166,66,.025), 0 0 0 130px rgba(242,166,66,.018), 0 0 0 200px rgba(242,166,66,.012); animation: orbit-breathe 5s ease-in-out infinite; }
 .download-glow { position: absolute; right: 6%; top: 15%; width: 550px; height: 550px; border-radius: 50%; background: radial-gradient(circle, rgba(162,74,20,.2), transparent 69%); filter: blur(15px); }
 .download-content { position: relative; z-index: 2; max-width: 760px; }
 .download-content .eyebrow { margin-bottom: 32px; }
@@ -307,6 +307,7 @@ h1, h2, h3, p { margin-top: 0; }
 [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 @keyframes atmosphere-throb { 0%,100% { opacity: .55; transform: translate(-50%,-50%) scale(.94); } 8% { opacity: .9; transform: translate(-50%,-50%) scale(1.05); } 17% { opacity: .55; transform: translate(-50%,-50%) scale(1); } }
 @keyframes ring-breathe { 0%,100% { transform: translate(-50%,-50%) scale(.98); opacity: .55; } 12% { transform: translate(-50%,-50%) scale(1.035); opacity: 1; } 24% { transform: translate(-50%,-50%) scale(1); opacity: .7; } }
+@keyframes orbit-breathe { 0%,100% { transform: translateY(-50%) scale(.98); opacity: .55; } 12% { transform: translateY(-50%) scale(1.035); opacity: 1; } 24% { transform: translateY(-50%) scale(1); opacity: .7; } }
 @keyframes rotate-slow { to { transform: translate(-50%,-50%) rotate(360deg); } }
 @keyframes fallback-pulse { 0%,100% { transform: scale(.97); } 10% { transform: scale(1.06); } 22% { transform: scale(1); } }
 @keyframes ribbon-drift { to { transform: translateX(-50%); } }
