@@ -16,6 +16,30 @@ mobileNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=
   menuToggle?.setAttribute("aria-label","Open navigation");
 }));
 
+
+// Persistent light / dark theme
+const themeButtons=[...document.querySelectorAll("[data-theme-toggle]")];
+const themeMeta=document.querySelector('meta[name="theme-color"]');
+function applyTheme(theme,persist=true){
+  const next=theme==="dark"?"dark":"light";
+  document.documentElement.dataset.theme=next;
+  themeButtons.forEach(button=>{
+    const isDark=next==="dark";
+    button.setAttribute("aria-pressed",String(isDark));
+    button.setAttribute("aria-label",isDark?"Switch to light theme":"Switch to dark theme");
+    button.title=isDark?"Switch to light theme":"Switch to dark theme";
+    const label=button.querySelector(".theme-label");
+    if(label)label.textContent=isDark?"Light mode":"Dark mode";
+  });
+  if(themeMeta)themeMeta.setAttribute("content",next==="dark"?"#0d141b":"#e8d6b3");
+  if(persist){try{localStorage.setItem("sounce-theme",next);}catch(error){/* Storage can be unavailable in private browsing. */}}
+  document.dispatchEvent(new CustomEvent("sounce-themechange",{detail:{theme:next}}));
+}
+themeButtons.forEach(button=>button.addEventListener("click",()=>{
+  applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+}));
+applyTheme(document.documentElement.dataset.theme||"light",false);
+
 // Scroll reveals
 const revealItems=document.querySelectorAll("[data-reveal]");
 if(reducedMotion||!("IntersectionObserver" in window))revealItems.forEach(item=>item.classList.add("is-visible"));
@@ -88,7 +112,7 @@ async function initAtlas(){
     renderer.toneMapping=T.ACESFilmicToneMapping;
     renderer.toneMappingExposure=1.22;
 
-    scene.add(new T.AmbientLight(0xe6cda0,1.2));
+    const ambientLight=new T.AmbientLight(0xe6cda0,1.2);scene.add(ambientLight);
     const sunLight=new T.PointLight(0xffc97a,150,28,2);sunLight.position.set(-3,3,4);scene.add(sunLight);
     const redLight=new T.PointLight(0xd42d3c,90,24,2);redLight.position.set(-4,-3,3);scene.add(redLight);
     const tealLight=new T.PointLight(0x477c79,100,26,2);tealLight.position.set(5,2,-1);scene.add(tealLight);
@@ -133,7 +157,8 @@ async function initAtlas(){
       rayPositions.push(x0,y0,range(-.7,.8),mx,my,range(-.6,.9),mx,my,range(-.6,.9),x1,y1,range(-.6,1.0));
     }
     const rayGeo=new T.BufferGeometry();rayGeo.setAttribute("position",new T.Float32BufferAttribute(rayPositions,3));
-    radiance.add(new T.LineSegments(rayGeo,new T.LineBasicMaterial({color:0xffe2a7,transparent:true,opacity:.27})));
+    const rayMaterial=new T.LineBasicMaterial({color:0xffe2a7,transparent:true,opacity:.27});
+    radiance.add(new T.LineSegments(rayGeo,rayMaterial));
 
     // Sweeping painterly currents, in oxidised teal, soot, crimson and mineral gold.
     const strandMats=[
@@ -144,6 +169,29 @@ async function initAtlas(){
       new T.LineBasicMaterial({color:0x9b3b39,transparent:true,opacity:.35}),
       new T.LineBasicMaterial({color:0x8b7351,transparent:true,opacity:.24})
     ];
+
+    const lightStrands=[
+      [0x18393b,.55],[0x285b5a,.48],[0x477b75,.38],[0x441b27,.52],[0x9b3b39,.35],[0x8b7351,.24]
+    ];
+    const darkStrands=[
+      [0x8ab9ae,.43],[0x5f948d,.39],[0x9db5a1,.3],[0xa45a68,.34],[0xd17a70,.31],[0xd9b77c,.27]
+    ];
+    function syncAtlasTheme(){
+      const dark=document.documentElement.dataset.theme==="dark";
+      const strandPalette=dark?darkStrands:lightStrands;
+      strandMats.forEach((material,index)=>{
+        material.color.setHex(strandPalette[index][0]);
+        material.opacity=strandPalette[index][1];
+      });
+      rayMaterial.color.setHex(dark?0xf2d6a6:0xffe2a7);
+      rayMaterial.opacity=dark?.32:.27;
+      ambientLight.color.setHex(dark?0x9bb5ad:0xe6cda0);
+      tealLight.color.setHex(dark?0x76b7a6:0x477c79);
+      tealLight.intensity=dark?118:100;
+      renderer.render(scene,camera);
+    }
+    document.addEventListener("sounce-themechange",syncAtlasTheme);
+    syncAtlasTheme();
     const strandCount=window.innerWidth<760?72:122;
     for(let i=0;i<strandCount;i++){
       const startX=range(-8.8,8.8),startY=range(-4.8,5.2);
