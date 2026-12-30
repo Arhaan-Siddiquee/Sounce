@@ -1,6 +1,6 @@
 # Implementation and verification
 
-Branch **main**. Windows preview **v0.1.0-preview.1**. The tag identifies the source used to package the preview. Check the matching [workflow run](https://github.com/Arhaan-Siddiquee/Sounce/actions/workflows/windows.yml) for installer and runtime results. Only a successful package and install test permits publication. Prior foundation check b7c8b6f verified the Windows toolchain alone.
+Branch **main**. Windows preview **v0.1.0-preview.1**. The tag identifies the source used to package the preview. Check the matching [workflow run](https://github.com/Arhaan-Siddiquee/Sounce/actions/workflows/windows.yml) for installer and runtime results. Only a successful package and install test permits publication. Release commit [a1cd869](https://github.com/Arhaan-Siddiquee/Sounce/commit/a1cd86910402318bd5d4e58b88494adc71e14f5e) passed [Windows verification and publication](https://github.com/Arhaan-Siddiquee/Sounce/actions/runs/52678736464). The main branch also carries the download site and subsequent verification notes.
 
 | Area | Status | Evidence and limits |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Branch **main**. Windows preview **v0.1.0-preview.1**. The tag identifies the so
 | Automation | Partial | Drawn and editable gain, pan, send, synth cutoff and FX lanes. No write/latch recording, spline tools or envelope follower mapping. |
 | VST3 | Partial | Directory discovery, filtering, favorites, load guard, editor, parameters, state and offline restore. One stereo insert and first class per bundle. In-process. No sandbox or delay compensation. Linux VST3 gain and state round trip verified. Vendor and Windows validation pending. |
 | Library, presets, preferences and helpers | Implemented | Live preview, file navigation, tags, favorites, chains, search, gain comparison, silence detection, custom shortcuts and local settings. Manual verification pending. |
-| Windows installer | Implemented | Windows CI checks setup, installed binary hash, self-test, launch, uninstaller and portable launch. Unsigned build. |
+| Windows installer | Complete and tested | Windows CI verified setup, installed binary hash, self-test, launch, uninstaller and portable launch. Unsigned build. |
 | ASIO, physical multichannel I/O | Not started | WASAPI via JUCE is the primary Windows backend. |
 | Unauthenticated public downloads | Blocked | Repository is private. Release access follows repository permissions. |
 
@@ -26,7 +26,7 @@ The integrated Linux Release build with GCC 14.2 and JUCE 9.0.7 passed CTest. Th
 
 [Verification details](VERIFICATION.md) include the 30-minute synthetic recording and VST3 fixture tests.
 
-[Linux measurements](linux-benchmark.csv) cover four seconds per case with 256-frame callbacks and mixed instrument and audio channels. At 48 kHz the measured wall ratios were 0.028, 0.057 and 0.136 for 8, 16 and 32 tracks. Four 32-track blocks exceeded their deadline. At 96 kHz the ratios were 0.054, 0.112 and 0.256. Sixteen 32-track blocks exceeded their deadline. Shared runner scheduling affects these timings. No physical driver was connected. The Windows package includes a separate benchmark CSV in the release assets.
+[Linux measurements](linux-benchmark.csv) cover four seconds per case with 256-frame callbacks and mixed instrument and audio channels. At 48 kHz the measured wall ratios were 0.028, 0.057 and 0.136 for 8, 16 and 32 tracks. Four 32-track blocks exceeded their deadline. At 96 kHz the ratios were 0.054, 0.112 and 0.256. Sixteen 32-track blocks exceeded their deadline. Shared runner scheduling affects these timings. No physical driver was connected. The [Windows runner measurements](windows-benchmark.csv) recorded no missed deadlines across the six synthetic cases. At 32 tracks the measured wall ratios were 0.082 at 48 kHz and 0.162 at 96 kHz. The very different worst-block timings across hosts show why these runs do not establish a safe hardware track count.
 
 ## Next engineering checks
 

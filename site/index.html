@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eceae2">
+<title>Sounce — A native Windows music studio</title>
+<meta name="description" content="Record, sequence, shape and mix music on Windows with Sounce. Explore the native studio and download the development preview.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><a class="word" href="#top"><img src="mark.svg" width="36" height="36" alt="">SOUNCE</a>
+<nav><a href="#studio">Studio</a><a href="#guide">Quick start</a><a href="#download">Download <span>↓</span></a></nav></header>
+<main id="top">
+<div class="intro">
+<div class="intro-title"><p class="tech"><i></i> DIGITAL AUDIO WORKSTATION &nbsp; / &nbsp; WIN X64</p>
+<h1>Sounce<span>.</span></h1></div>
+<div class="copy"><p>Record a take, write a beat and shape the mix in one native Windows studio.</p><a class="action" href="#download">Get the preview <b>↓</b></a></div>
+</div>
+<section class="exhibit" id="studio" aria-label="Studio screenshots">
+<div class="frame"><a href="Sounce-6.png" target="_blank" rel="noopener" id="expand" aria-label="Open screenshot at full resolution"><img id="screen" src="Sounce-6.png" width="1440" height="900" fetchpriority="high" alt="Sounce Heat view, showing drive, colour, output and mix encoders"></a></div>
+<div class="guidebar"><div class="tabs" role="group" aria-label="Select a screenshot">
+<button data-page="6" aria-pressed="true">HEAT</button><button data-page="0" aria-pressed="false">MIXER</button><button data-page="2" aria-pressed="false">STEPS</button><button data-page="7" aria-pressed="false">FLOW</button></div>
+<p id="caption" aria-live="polite">Shape the tone with ten drive circuits.</p>
+<div class="tech count" aria-hidden="true"><span id="index">01</span> / 04</div></div>
+</section>
+<section class="features" aria-label="Production tools">
+<article><p class="tech">01 &nbsp; / &nbsp; INPUT</p><h2>Capture a take.</h2><p>Record a microphone or interface in 24-bit WAV. Set a count-in, punch into a section or loop through several passes.</p></article>
+<article><p class="tech">02 &nbsp; / &nbsp; SEQUENCE</p><h2>Write the parts.</h2><p>Start with a kit, a polyphonic synth or a sample. Draw notes, program steps and edit velocity, swing and controllers.</p></article>
+<article><p class="tech">03 &nbsp; / &nbsp; OUTPUT</p><h2>Print the mix.</h2><p>Route tracks through buses and sends. Automate levels and effects, then export a mix, stems or regions as WAV or FLAC.</p></article>
+</section>
+<section id="download" class="download">
+<div><p class="tech"><i></i> RELEASE &nbsp; / &nbsp; 0.1.0 &nbsp; PREVIEW 1</p><h2>For Windows.</h2><p>Windows 10 or 11, x64. Use a WASAPI audio device for playback and a microphone or interface for recording.</p></div>
+<div class="builds"><a class="action" data-file="Sounce-0.1.0-Windows-x64-Setup.exe" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Setup.exe">Windows installer <b>↓</b></a>
+<a class="portable" data-file="Sounce-0.1.0-Windows-x64-Portable.zip" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/download/v0.1.0-preview.1/Sounce-0.1.0-Windows-x64-Portable.zip">Portable ZIP <b>↓</b></a>
+<p id="access">Private preview. Sign in to GitHub with repository access to download. Both builds are unsigned.</p>
+<a class="text-link" href="https://github.com/Arhaan-Siddiquee/Sounce/releases/tag/v0.1.0-preview.1">Checksums, source and release notes</a></div>
+</section>
+<section id="guide" class="manual">
+<div><p class="tech">FIELD GUIDE &nbsp; / &nbsp; 01</p><h2>First session.</h2></div>
+<div class="steps">
+<details open><summary>Install and choose an output</summary><p>Compare your file’s SHA-256 checksum with the release. Run Setup or extract the portable ZIP before launching Sounce.exe. Select Audio to choose your output, sample rate and buffer. Start at 256 or 512 samples.</p></details>
+<details><summary>Make a beat</summary><p>Press Space to hear the starter session. Choose Flow for a guided task or select a drum clip and open Steps. Click a pad cell to add or remove a hit. Scroll over a hit to adjust its velocity.</p></details>
+<details><summary>Record and edit</summary><p>Choose an input under Audio, add an audio track and arm it with R on the channel. Press R on your keyboard to start and stop recording. Drag clip edges to trim or press S to split at the playhead.</p></details>
+<details><summary>Save and export</summary><p>Save with Ctrl+S. Keep the .sounce file with its Media folder, or use File → Archive. Choose Export for a WAV or FLAC mix. Press Ctrl+K to search commands.</p></details>
+<details><summary>What’s in this preview?</summary><p>The first build includes 15 starter sessions, a stereo engine, up to 48 tracks and six internal effects per track. It hosts one trusted VST3 per track in the app process. Plug-in delay compensation, ASIO and multichannel output are unavailable. Keep backups and check a short recording before a long take.</p></details>
+</div>
+</section>
+</main>
+<footer><a href="#top" class="word"><img src="mark.svg" alt="" width="30" height="30">SOUNCE</a><span class="tech">AGPL-3.0-ONLY</span><a href="https://github.com/Arhaan-Siddiquee/Sounce">Repository</a></footer>
+<script>
+const views=[
+ ['Sounce Heat view, showing drive, colour, output and mix encoders','Shape the tone with ten drive circuits.'],
+ ['Sounce multitrack arrangement above the mixer and bus routing','Balance channels and route signals to buses and sends.'],
+ ['Sounce drum editor with a five-row pattern grid','Build a rhythm one step at a time.'],
+ ['Sounce Flow page with guided production tasks','Pick a task and start with a playable session.']
+];
+const buttons=document.querySelectorAll('.tabs button');
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ const image=document.getElementById('screen');
+ image.src=document.getElementById('expand').href='Sounce-'+button.dataset.page+'.png';
+ image.alt=views[i][0];document.getElementById('caption').textContent=views[i][1];
+ document.getElementById('index').textContent='0'+(i+1);
+}));
+</script>
+</body></html>

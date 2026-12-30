@@ -30,3 +30,13 @@ On Linux the host loaded a separately built VST3 from the JUCE 9.0.7 GainPluginD
 3. Arm a hardware MIDI keyboard. Verify note-off, sustain, pitch bend, CC Learn and live output to a second device. Save and reopen the performance.
 4. Test a trusted installed VST3 on Windows. Check state recall, closing its editor and clean uninstallation. Keep copies of the session and media.
 5. Test disk-full, unplug and restart recovery using disposable media and an expendable session. Confirm the backup and interrupted WAV are readable.
+
+## Windows release check
+
+[Windows CI run 52678736464](https://github.com/Arhaan-Siddiquee/Sounce/actions/runs/52678736464) built the x64 Release executable with Visual Studio 2022. The initial Windows run had read a single pixel before releasing a graphics context. The revised check reads the completed software bitmap and verifies surface coverage and highlights across nine editor configurations. The full suite passed, including the recording and render round trip.
+
+The Inno Setup job installed to a unique temporary user directory, compared the installed binary to the compiled one, opened the native studio, reran acceptance from the installed copy, uninstalled it and checked removal. The extracted portable app also passed its window launch test. Publication verified SHA-256 checksums and reported six uploaded assets. The installer is 4,830,875 bytes and the portable archive is 3,863,641 bytes. These are unsigned binaries.
+
+## Instrumentation and session lifetime
+
+The Linux application sources and tests passed the full workflow under AddressSanitizer and UndefinedBehaviorSanitizer. LeakSanitizer could not inspect threads in the execution environment. As a separate check, a harness created and destroyed the workstation 60 times, opening each of the 15 templates and performing track and clip edits, undo and redo each time. RSS after teardown was about 9.63 MiB at cycles 10 through 60. That isolated workload excludes the native desktop window and hardware drivers. A stable RSS measurement does not establish leak freedom.
