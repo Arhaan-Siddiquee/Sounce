@@ -525,3 +525,5 @@ body{background:#061317;color:#eee7d4}body:after{opacity:.17}
 .scene-fallback #sound-canvas{opacity:0}.scene-fallback #visual-stage:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 52%,rgba(22,116,123,.42),transparent 45%),repeating-radial-gradient(ellipse at 72% 48%,transparent 0 20px,rgba(42,143,142,.19) 21px 22px,transparent 24px 34px)}
 
 [data-parallax]{translate:var(--parallax-x,0px) var(--parallax-y,0px);will-change:transform,translate}
+
+.capability-band{position:relative}.hero-plaque[data-parallax]{translate:none}
